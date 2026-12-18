@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Rebuilds the song list, locks it and publishes it. Run from the repo root inside the Claude container.
-# Usage: BS_PASSWORD=... tools/refresh.sh <scan.json> [--no-push]
+# Usage: BS_PASSWORD=... [COLLECTION=rekordbox-collection.xml] tools/refresh.sh <scan.json> [--no-push]
 set -euo pipefail
 cd "$(dirname "$0")/.."
 SCAN="$1"; PUSH=1; [ "${2:-}" = "--no-push" ] && PUSH=0
@@ -11,7 +11,7 @@ mkdir -p data build
 for f in artists.tsv overrides.tsv crews.json; do
   [ -s "data/$f" ] || node tools/private.js decrypt "rules/$f.enc" > "data/$f"
 done
-python3 -I tools/classify.py "$SCAN" data/songs.json
+python3 -I tools/classify.py "$SCAN" data/songs.json "${COLLECTION:-}"
 echo "--- Songs with no artist rule (add the artist to data/artists.tsv, then rerun):"
 python3 -I -c "import json;[print(' ',s['artist'],'-',s['title'],'->',s['genre']) for s in json.load(open('data/songs.json')) if s['source'] in ('tag','none')]"
 python3 -I tools/build.py data/songs.json build/index.html

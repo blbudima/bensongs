@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Turn the folder scan (scan.json from tools/scan.py) into data/songs.json.
 
-Usage: python3 -I tools/classify.py <scan.json> [out=data/songs.json]
+Usage: python3 -I tools/classify.py <scan.json> [out=data/songs.json] [rekordbox-collection.xml]
+The optional Rekordbox export (File > Export Collection in xml format) supplies BPM and key.
 
 Each song gets: artist, title, genre (one), scenes (zero or more), version type,
 format and quality, length, and release year (from the tags; the file dates are not reliable).
@@ -94,7 +95,39 @@ def quality(x):
     tier = "High" if kbps >= 240 else ("Standard" if kbps >= 160 else "Low")
     return tier, f"{fmt} {kbps} kbps"
 
-def classify(scan):
+CAMELOT = {"Abm": "1A", "G#m": "1A", "Ebm": "2A", "D#m": "2A", "Bbm": "3A", "A#m": "3A", "Fm": "4A", "Cm": "5A", "Gm": "6A",
+           "Dm": "7A", "Am": "8A", "Em": "9A", "Bm": "10A", "F#m": "11A", "Gbm": "11A", "Dbm": "12A", "C#m": "12A",
+           "B": "1B", "Cb": "1B", "F#": "2B", "Gb": "2B", "Db": "3B", "C#": "3B", "Ab": "4B", "G#": "4B", "Eb": "5B", "D#": "5B",
+           "Bb": "6B", "A#": "6B", "F": "7B", "C": "8B", "G": "9B", "D": "10B", "A": "11B", "E": "12B"}
+
+def to_camelot(t):
+    t = (t or "").strip().replace("♯", "#").replace("♭", "b")
+    m = re.fullmatch(r"(1[0-2]|[1-9])\s*([ABab])", t)
+    if m:
+        return m.group(1) + m.group(2).upper()
+    t = re.sub(r"\s*(min(or)?)$", "m", t, flags=re.I)
+    t = re.sub(r"\s*(maj(or)?)$", "", t, flags=re.I)
+    return CAMELOT.get(t[:1].upper() + t[1:]) if t else None
+
+def load_collection(path, music_dir="/Users/bensonbudiman/Music/High Quality Downloaded Songs/"):
+    """BPM and key from a Rekordbox collection export, keyed by path inside the songs folder."""
+    import xml.etree.ElementTree as ET
+    from urllib.parse import unquote
+    out = {}
+    root = ET.parse(path).getroot()
+    for t in root.iter("TRACK"):
+        loc = t.get("Location")
+        if not loc:
+            continue
+        p = unicodedata.normalize("NFC", unquote(loc.replace("file://localhost", "", 1)))
+        if not p.startswith(music_dir):
+            continue
+        bpm = float(t.get("AverageBpm") or 0)
+        out[p[len(music_dir):]] = (round(bpm, 2) if bpm > 0 else None, to_camelot(t.get("Tonality")))
+    return out
+
+def classify(scan, collection=None):
+    collection = collection or {}
     artists, overrides = load_artists(), load_overrides()
     long_names = sorted([a for a, (g, _) in artists.items() if len(a) >= 5 and g in ELECTRONIC], key=len, reverse=True)
     songs = []
@@ -142,6 +175,7 @@ def classify(scan):
                     elif item[0] == "-" and name in scenes:
                         scenes.remove(name)
         tier, qual = quality(x)
+        bpm, key = collection.get(unicodedata.normalize("NFC", rel), (None, None))
         display_artist = unicodedata.normalize("NFKC", artist_part).replace("⧸", "/").strip() or "Unknown artist"
         songs.append({
             "id": len(songs) + 1,
@@ -156,6 +190,8 @@ def classify(scan):
             "quality": qual,
             "ext": os.path.splitext(rel)[1][1:].upper(),
             "seconds": round(x.get("dur") or 0),
+            "bpm": bpm,
+            "key": key,
             "year": int((x.get("date") or "0")[:4] or 0) if (x.get("date") or "")[:4].isdigit() else 0,
             "source": source,
         })
@@ -164,11 +200,13 @@ def classify(scan):
 if __name__ == "__main__":
     scan = json.load(open(sys.argv[1], encoding="utf-8"))
     out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "data", "songs.json")
-    songs = classify(scan)
+    coll = load_collection(sys.argv[3]) if len(sys.argv) > 3 and os.path.exists(sys.argv[3]) else {}
+    songs = classify(scan, coll)
     json.dump(songs, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     from collections import Counter
     print(len(songs), "songs")
     print(Counter(s["genre"] for s in songs).most_common())
     print(Counter(sc for s in songs for sc in s["scenes"]).most_common())
     print(Counter(s["version"] for s in songs).most_common())
+    print("with BPM:", sum(1 for s in songs if s["bpm"]), "with key:", sum(1 for s in songs if s["key"]), "of", len(songs))
     print("from tags:", sum(s["source"] == "tag" for s in songs), "unsorted:", sum(s["genre"] == "Unsorted" for s in songs))

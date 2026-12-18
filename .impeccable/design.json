@@ -1,0 +1,479 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T01:00:29+00:00",
+  "title": "Design System: bensongs",
+  "extensions": {
+    "colorMeta": {
+      "tyvek-ground": {
+        "role": "neutral",
+        "displayName": "Tyvek Ground",
+        "canonical": "#F5F6F2",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#262725",
+          "#454543",
+          "#666663",
+          "#898986",
+          "#AEAEAC",
+          "#D1D1CF",
+          "#EEEFED"
+        ]
+      },
+      "fibre-panel": {
+        "role": "neutral",
+        "displayName": "Fibre Panel",
+        "canonical": "#ECEEE8",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#262724",
+          "#444642",
+          "#656762",
+          "#888A85",
+          "#ADAEAB",
+          "#D0D1CE",
+          "#EEEFED"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#D5D8D0",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#262724",
+          "#444641",
+          "#656761",
+          "#888A84",
+          "#ADAFAA",
+          "#D0D2CE",
+          "#EEEFEC"
+        ]
+      },
+      "deep-ink": {
+        "role": "neutral",
+        "displayName": "Deep Ink",
+        "canonical": "#1D1A33",
+        "tonalRamp": [
+          "#0B0A12",
+          "#262533",
+          "#444257",
+          "#64627F",
+          "#8786A1",
+          "#ACABC2",
+          "#D0CFE0",
+          "#EDEDF9"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#4E4B63",
+        "tonalRamp": [
+          "#0B0A11",
+          "#262530",
+          "#454354",
+          "#65637A",
+          "#88869D",
+          "#ADABBE",
+          "#D0CFDD",
+          "#EEEDF7"
+        ]
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Ink Faint",
+        "canonical": "#6E6B80",
+        "tonalRamp": [
+          "#0B0A10",
+          "#26252F",
+          "#454351",
+          "#666377",
+          "#898699",
+          "#AEACBB",
+          "#D1CFDB",
+          "#EEEDF6"
+        ]
+      },
+      "shell-orange": {
+        "role": "primary",
+        "displayName": "Shell Orange",
+        "canonical": "#FF5B1F",
+        "tonalRamp": [
+          "#220000",
+          "#500000",
+          "#840F00",
+          "#BB2200",
+          "#E15627",
+          "#F98B6A",
+          "#FFB99F",
+          "#FFDECB"
+        ]
+      },
+      "shell-meta-ink": {
+        "role": "primary",
+        "displayName": "Shell Meta Ink",
+        "canonical": "#3A1A10",
+        "tonalRamp": [
+          "#120806",
+          "#33211C",
+          "#583E35",
+          "#805C51",
+          "#A38075",
+          "#C3A79E",
+          "#E2CBC5",
+          "#FBEBE6"
+        ]
+      },
+      "field-white": {
+        "role": "neutral",
+        "displayName": "Field White",
+        "canonical": "#FFFDFB",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#272625",
+          "#464544",
+          "#676664",
+          "#8A8987",
+          "#AFAEAC",
+          "#D2D1D0",
+          "#EFEEED"
+        ]
+      },
+      "band-bass-lime": {
+        "role": "band",
+        "displayName": "Bass Lime",
+        "canonical": "#B6F03C",
+        "tonalRamp": [
+          "#040F00",
+          "#182E00",
+          "#305100",
+          "#497600",
+          "#6D9B00",
+          "#97BE56",
+          "#C0DE94",
+          "#E2F8C4"
+        ]
+      },
+      "band-house-amber": {
+        "role": "band",
+        "displayName": "House Amber",
+        "canonical": "#FFB01F",
+        "tonalRamp": [
+          "#180600",
+          "#3F1D00",
+          "#693700",
+          "#975400",
+          "#BB7A00",
+          "#D7A358",
+          "#F1CA94",
+          "#FFEAC4"
+        ]
+      },
+      "band-club-magenta": {
+        "role": "band",
+        "displayName": "Club Magenta",
+        "canonical": "#FF4FA3",
+        "tonalRamp": [
+          "#21000D",
+          "#4E0029",
+          "#810049",
+          "#B7026B",
+          "#DD498E",
+          "#F782B2",
+          "#FFB3D4",
+          "#FFD9F1"
+        ]
+      },
+      "band-electronica-cyan": {
+        "role": "band",
+        "displayName": "Electronica Cyan",
+        "canonical": "#34CBEF",
+        "tonalRamp": [
+          "#000F18",
+          "#002E3D",
+          "#005067",
+          "#007594",
+          "#0499B7",
+          "#69BCD3",
+          "#A1DCED",
+          "#CEF7FF"
+        ]
+      },
+      "band-pop-yellow": {
+        "role": "band",
+        "displayName": "Pop Yellow",
+        "canonical": "#FFE341",
+        "tonalRamp": [
+          "#120A00",
+          "#322500",
+          "#574300",
+          "#7E6400",
+          "#A08900",
+          "#C0AF52",
+          "#DFD391",
+          "#F8F0C2"
+        ]
+      },
+      "band-hiphop-violet": {
+        "role": "band",
+        "displayName": "Hip-hop Violet",
+        "canonical": "#A98CFF",
+        "tonalRamp": [
+          "#0D0520",
+          "#2A1A4D",
+          "#4A347F",
+          "#6C4FB4",
+          "#8E76D7",
+          "#B1A0EE",
+          "#D3C7FF",
+          "#F0E8FF"
+        ]
+      },
+      "band-other-steel": {
+        "role": "band",
+        "displayName": "Other Steel",
+        "canonical": "#C7CCD3",
+        "tonalRamp": [
+          "#0A0B0D",
+          "#252729",
+          "#424549",
+          "#62666C",
+          "#85898F",
+          "#ABAEB3",
+          "#CFD1D5",
+          "#EDEFF1"
+        ]
+      },
+      "low-quality-rust": {
+        "role": "status",
+        "displayName": "Low-quality Rust",
+        "canonical": "#A33A12",
+        "tonalRamp": [
+          "#1C0300",
+          "#451403",
+          "#732B11",
+          "#A54321",
+          "#C96B4C",
+          "#E5987F",
+          "#FCC1AE",
+          "#FFE4D6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "\"bensongs\" on the shell band and the lock screen band."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Group heads, empty state, lock title, sheet title."
+      },
+      "count": {
+        "displayName": "Count",
+        "purpose": "The result count line."
+      },
+      "search": {
+        "displayName": "Search",
+        "purpose": "Search field text."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Page default; song titles at 700, artists in Ink Muted."
+      },
+      "band-label": {
+        "displayName": "Band label",
+        "purpose": "Family and worn band labels."
+      },
+      "column-label": {
+        "displayName": "Column label",
+        "purpose": "Table headers and filter rail headings."
+      },
+      "tag": {
+        "displayName": "Tag",
+        "purpose": "Genre tags in rows."
+      }
+    },
+    "shadows": [
+      {
+        "name": "pressed-band-ring",
+        "value": "inset 0 0 0 2px #1D1A33",
+        "purpose": "Pressed family band; the only shadow-like value, an inset ring, not elevation."
+      },
+      {
+        "name": "sheet-backdrop",
+        "value": "rgba(29, 26, 51, .45)",
+        "purpose": "Backdrop behind the mobile filter sheet."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The single easing curve for all motion."
+      },
+      {
+        "name": "band-lift",
+        "value": "150ms",
+        "purpose": "Family band 1px hover lift."
+      },
+      {
+        "name": "band-snap",
+        "value": "260ms clip-path reveal left to right",
+        "purpose": "Worn band snapping on; 160ms fade under reduced motion."
+      },
+      {
+        "name": "sheet-rise",
+        "value": "260ms translateY(40px) to 0",
+        "purpose": "Mobile filter sheet opening; fade under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "900px",
+        "purpose": "At and below: rail becomes a sheet, rows stack, targets grow to 44px."
+      }
+    ],
+    "tearNotch": {
+      "description": "Semicircular radial-gradient mask cut at the left-centre of every band.",
+      "radii": {
+        "genre-tag": "3.5px",
+        "worn-band": "4.5px",
+        "family-band": "5px",
+        "group-head": "7px"
+      }
+    },
+    "perforation": {
+      "value": "radial-gradient(circle at 4px 4px, #F5F6F2 1.6px, transparent 2px) 0 0 / 10px 8px repeat-x",
+      "purpose": "Bottom edge of the shell band."
+    }
+  },
+  "components": [
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "The big search on the orange shell band; focused on load.",
+      "html": "<div class=\"ds-shell\"><label class=\"ds-search\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/></svg><input placeholder=\"Search a song or artist\"></label></div>",
+      "css": ":host{--ground:#F5F6F2;--panel:#ECEEE8;--line:#D5D8D0;--ink:#1D1A33;--ink-2:#4E4B63;--ink-3:#6E6B80;--shell:#FF5B1F;--b-bass:#B6F03C;--b-house:#FFB01F;--b-club:#FF4FA3;--b-electronica:#34CBEF;--b-pop:#FFE341;--b-hiphop:#A98CFF;--b-other:#C7CCD3;--ease:cubic-bezier(0.16,1,0.3,1);font-family:Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)} .ds-shell{background:var(--shell);padding:18px 24px 26px;position:relative} .ds-shell::after{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:radial-gradient(circle at 4px 4px,var(--ground) 1.6px,transparent 2px) 0 0/10px 8px repeat-x} .ds-search{position:relative;display:block} .ds-search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--ink)} .ds-search input{width:100%;box-sizing:border-box;height:56px;border:2px solid var(--ink);border-radius:6px;background:#FFFDFB;padding:0 52px 0 48px;font:500 19px Archivo,system-ui,sans-serif;color:var(--ink);caret-color:var(--shell)} .ds-search input::placeholder{color:#6F6578} .ds-search input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}"
+    },
+    {
+      "name": "Family Band",
+      "kind": "chip",
+      "refersTo": "family-band",
+      "description": "A genre-family wristband in the strip under the search; toggles a filter.",
+      "html": "<div class=\"ds-row\"><button class=\"ds-fam\" style=\"--band:var(--b-bass)\" aria-pressed=\"true\">Bass<small>111</small></button><button class=\"ds-fam\" style=\"--band:var(--b-club)\" aria-pressed=\"false\">Hyperpop and club<small>5</small></button><button class=\"ds-fam ds-zero\" style=\"--band:var(--b-electronica)\" aria-pressed=\"false\">Electronica<small>0</small></button></div>",
+      "css": ":host{--ground:#F5F6F2;--panel:#ECEEE8;--line:#D5D8D0;--ink:#1D1A33;--ink-2:#4E4B63;--ink-3:#6E6B80;--shell:#FF5B1F;--b-bass:#B6F03C;--b-house:#FFB01F;--b-club:#FF4FA3;--b-electronica:#34CBEF;--b-pop:#FFE341;--b-hiphop:#A98CFF;--b-other:#C7CCD3;--ease:cubic-bezier(0.16,1,0.3,1);font-family:Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)} .ds-row{display:flex;gap:8px;flex-wrap:wrap;padding:12px;background:var(--shell)} .ds-fam{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px 0 16px;border:2px solid var(--ink);border-radius:4px;background:var(--band);color:var(--ink);font:700 14px Archivo,system-ui,sans-serif;font-stretch:80%;cursor:pointer;-webkit-mask: radial-gradient(circle at 0 50%, transparent 5px, #000 5.5px); mask: radial-gradient(circle at 0 50%, transparent 5px, #000 5.5px);transition:transform 150ms var(--ease)} .ds-fam small{font-weight:600;font-size:12px;opacity:.8} .ds-fam:hover{transform:translateY(-1px)} .ds-fam:active{transform:none} .ds-fam:focus-visible{outline:2.5px solid var(--ink);outline-offset:2px} .ds-fam[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink);outline:2px solid #FFFDFB;outline-offset:-6px} .ds-zero{background:color-mix(in srgb,var(--band) 35%,var(--ground));border-color:var(--ink-3);color:var(--ink-2)}"
+    },
+    {
+      "name": "Worn Band",
+      "kind": "chip",
+      "refersTo": "worn-band",
+      "description": "An applied filter shown beside the result count; click to take it off.",
+      "html": "<div class=\"ds-status\"><span class=\"ds-count\">111 of 748 songs</span><button class=\"ds-wb\" style=\"--band:var(--b-bass)\">Bass<span class=\"ds-x\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/></svg></span></button><button class=\"ds-wb\" style=\"--band:var(--b-pop)\">Pop<span class=\"ds-x\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/></svg></span></button><button class=\"ds-link\">Take all off</button></div>",
+      "css": ":host{--ground:#F5F6F2;--panel:#ECEEE8;--line:#D5D8D0;--ink:#1D1A33;--ink-2:#4E4B63;--ink-3:#6E6B80;--shell:#FF5B1F;--b-bass:#B6F03C;--b-house:#FFB01F;--b-club:#FF4FA3;--b-electronica:#34CBEF;--b-pop:#FFE341;--b-hiphop:#A98CFF;--b-other:#C7CCD3;--ease:cubic-bezier(0.16,1,0.3,1);font-family:Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)} .ds-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px;background:var(--ground)} .ds-count{font:800 18px Archivo,system-ui,sans-serif;font-stretch:85%} .ds-wb{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 4px 0 14px;border:2px solid var(--ink);border-radius:4px;background:var(--band,#fff);color:var(--ink);font:700 13px Archivo,system-ui,sans-serif;font-stretch:85%;cursor:pointer;-webkit-mask: radial-gradient(circle at 0 50%, transparent 4.5px, #000 5px); mask: radial-gradient(circle at 0 50%, transparent 4.5px, #000 5px);animation:ds-snap 260ms var(--ease) both} .ds-x{width:22px;height:22px;display:grid;place-items:center;border-radius:3px} .ds-wb:hover .ds-x{background:rgba(29,26,51,.14)} .ds-wb:focus-visible{outline:2.5px solid var(--ink);outline-offset:2px} .ds-link{border:0;background:none;padding:4px 2px;font:700 13px Archivo,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;color:var(--ink-2);cursor:pointer} @keyframes ds-snap{from{clip-path:inset(0 100% 0 0);transform:translateX(-6px)}to{clip-path:inset(0 0 0 0);transform:none}} @media (prefers-reduced-motion:reduce){.ds-wb{animation:none}}"
+    },
+    {
+      "name": "Song Row",
+      "kind": "custom",
+      "refersTo": "genre-tag",
+      "description": "A table row with title, artist, genre tag, version, quality and length.",
+      "html": "<table class=\"ds-t\"><thead><tr><th>Title</th><th>Artist</th><th>Genre</th><th>Version</th><th>Quality</th><th class=\"ds-n\">Length</th></tr></thead><tbody><tr><td class=\"ds-ti\">Example Title</td><td class=\"ds-a\">Example Artist</td><td><span class=\"ds-tag\" style=\"--band:var(--b-bass)\">Bass House</span></td><td class=\"ds-v\">Remix</td><td class=\"ds-q\">WAV 16-bit 44.1 kHz<span class=\"ds-ll\">Lossless</span></td><td class=\"ds-n\">3:27</td></tr><tr><td class=\"ds-ti\">Another Title</td><td class=\"ds-a\">Another Artist</td><td><span class=\"ds-tag\" style=\"--band:var(--b-pop)\">K-Pop</span></td><td class=\"ds-v ds-o\">Original</td><td class=\"ds-q ds-low\">AAC 131 kbps</td><td class=\"ds-n\">2:51</td></tr></tbody></table>",
+      "css": ":host{--ground:#F5F6F2;--panel:#ECEEE8;--line:#D5D8D0;--ink:#1D1A33;--ink-2:#4E4B63;--ink-3:#6E6B80;--shell:#FF5B1F;--b-bass:#B6F03C;--b-house:#FFB01F;--b-club:#FF4FA3;--b-electronica:#34CBEF;--b-pop:#FFE341;--b-hiphop:#A98CFF;--b-other:#C7CCD3;--ease:cubic-bezier(0.16,1,0.3,1);font-family:Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)} .ds-t{width:100%;border-collapse:collapse;background:var(--ground);font-size:15px} .ds-t th{text-align:left;font:800 12px Archivo,system-ui,sans-serif;color:var(--ink-2);border-bottom:2px solid var(--ink);padding:10px 10px 8px} .ds-t td{padding:9px 10px;border-bottom:1px solid var(--line)} .ds-t tbody tr:hover td{background:#FBFCF8} .ds-ti{font-weight:700} .ds-a{color:var(--ink-2)} .ds-n{text-align:right;color:var(--ink-2)} .ds-tag{display:inline-flex;align-items:center;height:22px;padding:0 8px 0 11px;border-radius:3px;border:1.5px solid var(--ink);background:var(--band);font:700 12px Archivo,system-ui,sans-serif;font-stretch:85%;-webkit-mask: radial-gradient(circle at 0 50%, transparent 3.5px, #000 4px); mask: radial-gradient(circle at 0 50%, transparent 3.5px, #000 4px);} .ds-v{font-size:13px;font-weight:600} .ds-o{color:var(--ink-3);font-weight:500} .ds-q{font-size:13px;color:var(--ink-2)} .ds-low{color:#A33A12} .ds-ll{margin-left:6px;padding:1px 6px;border-radius:3px;background:var(--ink);color:#fff;font-size:11px;font-weight:700}"
+    },
+    {
+      "name": "Group Head",
+      "kind": "card",
+      "refersTo": "group-head",
+      "description": "The full wristband that opens each group in the By genre and By crew views.",
+      "html": "<div class=\"ds-gh\" style=\"--band:var(--b-bass)\"><h3>Bass House</h3><span>48</span><p>Short crew note</p></div>",
+      "css": ":host{--ground:#F5F6F2;--panel:#ECEEE8;--line:#D5D8D0;--ink:#1D1A33;--ink-2:#4E4B63;--ink-3:#6E6B80;--shell:#FF5B1F;--b-bass:#B6F03C;--b-house:#FFB01F;--b-club:#FF4FA3;--b-electronica:#34CBEF;--b-pop:#FFE341;--b-hiphop:#A98CFF;--b-other:#C7CCD3;--ease:cubic-bezier(0.16,1,0.3,1);font-family:Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)} .ds-gh{display:flex;align-items:baseline;gap:12px;padding:10px 14px 10px 22px;background:var(--band);border:2px solid var(--ink);border-radius:5px;-webkit-mask: radial-gradient(circle at 0 50%, transparent 7px, #000 7.5px); mask: radial-gradient(circle at 0 50%, transparent 7px, #000 7.5px);} .ds-gh h3{margin:0;font:900 22px/1.1 Archivo,system-ui,sans-serif;font-stretch:72%} .ds-gh span{font-weight:700;font-size:14px} .ds-gh p{margin:0 0 0 auto;font-size:13px;font-weight:600;color:#2E2A45}"
+    },
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Outline button on the ground (Filters, Clear search and filters).",
+      "html": "<button class=\"ds-btn\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12\"/><circle cx=\"16\" cy=\"6\" r=\"2\"/><circle cx=\"10\" cy=\"12\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/></svg>Filters</button>",
+      "css": ":host{--ground:#F5F6F2;--panel:#ECEEE8;--line:#D5D8D0;--ink:#1D1A33;--ink-2:#4E4B63;--ink-3:#6E6B80;--shell:#FF5B1F;--b-bass:#B6F03C;--b-house:#FFB01F;--b-club:#FF4FA3;--b-electronica:#34CBEF;--b-pop:#FFE341;--b-hiphop:#A98CFF;--b-other:#C7CCD3;--ease:cubic-bezier(0.16,1,0.3,1);font-family:Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)} .ds-btn{height:36px;padding:0 14px;border:2px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);font:700 14px Archivo,system-ui,sans-serif;display:inline-flex;align-items:center;gap:8px;cursor:pointer} .ds-btn:hover{background:var(--panel)} .ds-btn:active{background:var(--line)} .ds-btn:focus-visible{outline:2.5px solid var(--ink);outline-offset:2px}"
+    },
+    {
+      "name": "Solid Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "Full-width ink button: filter sheet \"Show songs\" and the lock screen submit.",
+      "html": "<button class=\"ds-solid\">Show songs</button>",
+      "css": ":host{--ground:#F5F6F2;--panel:#ECEEE8;--line:#D5D8D0;--ink:#1D1A33;--ink-2:#4E4B63;--ink-3:#6E6B80;--shell:#FF5B1F;--b-bass:#B6F03C;--b-house:#FFB01F;--b-club:#FF4FA3;--b-electronica:#34CBEF;--b-pop:#FFE341;--b-hiphop:#A98CFF;--b-other:#C7CCD3;--ease:cubic-bezier(0.16,1,0.3,1);font-family:Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)} .ds-solid{width:100%;height:46px;border:2px solid var(--ink);border-radius:6px;background:var(--ink);color:#fff;font:800 16px Archivo,system-ui,sans-serif;cursor:pointer} .ds-solid:hover{background:#2E2A4D} .ds-solid:active{background:var(--ink)} .ds-solid:focus-visible{outline:3px solid var(--ink);outline-offset:2px}"
+    },
+    {
+      "name": "View Tabs",
+      "kind": "nav",
+      "refersTo": "view-tab-selected",
+      "description": "Joined tab group switching All songs, By genre and By crew.",
+      "html": "<div class=\"ds-tabs\"><button aria-selected=\"true\">All songs</button><button aria-selected=\"false\">By genre</button><button aria-selected=\"false\">By crew</button></div>",
+      "css": ":host{--ground:#F5F6F2;--panel:#ECEEE8;--line:#D5D8D0;--ink:#1D1A33;--ink-2:#4E4B63;--ink-3:#6E6B80;--shell:#FF5B1F;--b-bass:#B6F03C;--b-house:#FFB01F;--b-club:#FF4FA3;--b-electronica:#34CBEF;--b-pop:#FFE341;--b-hiphop:#A98CFF;--b-other:#C7CCD3;--ease:cubic-bezier(0.16,1,0.3,1);font-family:Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)} .ds-tabs{display:inline-flex;border:2px solid var(--ink);border-radius:6px;overflow:hidden} .ds-tabs button{border:0;background:transparent;color:var(--ink);padding:0 14px;height:36px;font:700 14px Archivo,system-ui,sans-serif;cursor:pointer} .ds-tabs button+button{border-left:2px solid var(--ink)} .ds-tabs button[aria-selected=true]{background:var(--ink);color:#fff} .ds-tabs button[aria-selected=false]:hover{background:var(--panel)} .ds-tabs button:focus-visible{outline:2.5px solid var(--ink);outline-offset:-4px}"
+    },
+    {
+      "name": "Filter Option",
+      "kind": "input",
+      "description": "Checkbox row in the filter rail with band swatch and count.",
+      "html": "<div class=\"ds-f\"><label class=\"ds-opt\"><input type=\"checkbox\" checked><span class=\"ds-sw\" style=\"--band:var(--b-bass)\"></span><span>Bass House</span><span class=\"ds-cnt\">48</span></label><label class=\"ds-opt ds-z\"><input type=\"checkbox\"><span class=\"ds-sw\" style=\"--band:var(--b-other)\"></span><span>Jazz</span><span class=\"ds-cnt\">0</span></label></div>",
+      "css": ":host{--ground:#F5F6F2;--panel:#ECEEE8;--line:#D5D8D0;--ink:#1D1A33;--ink-2:#4E4B63;--ink-3:#6E6B80;--shell:#FF5B1F;--b-bass:#B6F03C;--b-house:#FFB01F;--b-club:#FF4FA3;--b-electronica:#34CBEF;--b-pop:#FFE341;--b-hiphop:#A98CFF;--b-other:#C7CCD3;--ease:cubic-bezier(0.16,1,0.3,1);font-family:Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)} .ds-f{width:240px;font-size:14px;background:var(--ground);padding:8px} .ds-opt{display:flex;align-items:center;gap:10px;min-height:32px;padding:2px 6px;border-radius:4px;cursor:pointer} .ds-opt:hover{background:var(--panel)} .ds-opt input{appearance:none;width:18px;height:18px;margin:0;border:2px solid var(--ink);border-radius:3px;display:grid;place-items:center;background:#fff} .ds-opt input:checked{background:var(--ink)} .ds-opt input:checked::after{content:'';width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)} .ds-opt input:focus-visible{outline:2.5px solid var(--ink);outline-offset:2px} .ds-sw{width:10px;height:18px;border-radius:2px;background:var(--band);border:1.5px solid var(--ink)} .ds-cnt{margin-left:auto;color:var(--ink-3);font-size:13px} .ds-z{color:var(--ink-3)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Wristband Fistful",
+    "overview": "The crate is a fistful of festival wristbands on a white Tyvek ground. Every genre family wears its own band colour, and filtering means putting bands on: the family strip under the search is a row of bands to pick up, the filters you have applied are bands you are wearing, and each grouped view opens with its full-width band. Everything else stays quiet ink on near-white so the bands are the only loud thing on the page apart from the orange shell band across the top.\n\nIt is a lookup tool first. The big search on the orange shell takes focus on load, the match count answers \"is it there?\" at once, and the table below is a plain, dense, tabular list. The page shows no album art and invents none; colour comes from the bands, never from imagery. It rejects the dark streaming-app look: no black grid of album tiles, no single neon accent on charcoal.\n\nThe password screen is the same world in miniature: the orange shell fills the whole viewport, and a Tyvek card carries a lime band with a punched notch at its left end.",
+    "keyCharacteristics": [
+      "Light Tyvek ground, deep violet-black ink, one fluoro orange shell band.",
+      "Seven genre-family band colours, used only on band-shaped things.",
+      "Every band has a perforated tear notch cut into its left end.",
+      "Archivo variable: condensed heavy for band text and headings, normal width for rows, tabular numerals everywhere.",
+      "2px ink borders do the structural work; the surfaces are flat."
+    ],
+    "rules": [
+      {
+        "name": "The Bands Are the Colour Rule",
+        "body": "A band colour appears only on a band-shaped element (family band, worn band, genre tag, filter swatch, group head). Never as text colour, page fill or a decorative accent.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Shell Rule",
+        "body": "Shell Orange is the top band and the lock screen's ground. It is never used for buttons, links or status; the house family uses amber precisely so the shell stays alone.",
+        "section": "colors"
+      },
+      {
+        "name": "The Empty Band Rule",
+        "body": "A family with zero matches keeps its band shape but fades: band mixed 35% into the ground, border and text in Ink Faint.",
+        "section": "colors"
+      },
+      {
+        "name": "The Squeeze Rule",
+        "body": "Text printed on a band or used as a heading is condensed (width 70-85%) and heavy (700-900). Reading text (titles, artists, descriptions) stays at normal width.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Fibre Rule",
+        "body": "Surfaces sit on the page, not above it. Structure is drawn with ink borders, never with shadows or blur.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep every band colour on a band shape with a 2px (1.5px on tags) Deep Ink border and a left tear notch.",
+      "Do set band text and headings in Archivo at width 70-85% and weight 700-900; keep row text at normal width.",
+      "Do keep tabular numerals on for lengths, years and counts.",
+      "Do keep Shell Orange (#FF5B1F) to the top band and the lock screen ground.",
+      "Do grow touch targets to 44px under the 900px breakpoint.",
+      "Do give every motion a reduced-motion fallback (fade or none)."
+    ],
+    "donts": [
+      "Don't add album art, artist photos or any invented imagery; colour comes from the bands.",
+      "Don't add drop shadows, glows or blur; the system is flat with ink borders.",
+      "Don't build a dark streaming-app grid of tiles with a single neon accent.",
+      "Don't use a band colour as text colour, a page fill or a decorative accent.",
+      "Don't introduce a new band colour for a crew; crews reuse their family's band.",
+      "Don't put small labels or kickers above headings; the band and the heading carry the meaning."
+    ]
+  }
+}

@@ -99,6 +99,18 @@ svg.i { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none;
 .opt .n { margin-left: auto; color: var(--ink-3); font-size: 13px; }
 .opt.zero { color: var(--ink-3); }
 .filters .reset { margin-top: 18px; }
+.ranges { padding-bottom: 18px; margin-bottom: 18px; border-bottom: 2px dashed var(--ink-3); }
+.range { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; margin: 4px 0 6px; }
+.range input, .keysel select { width: 100%; height: 36px; border: 2px solid var(--ink); border-radius: var(--radius); background: #fff; padding: 0 8px; font-weight: 600; font-size: 14px; min-width: 0; }
+.range input::placeholder { color: var(--ink-3); font-weight: 500; }
+.range span { color: var(--ink-3); font-size: 13px; }
+.keysel { display: grid; gap: 6px; margin: 4px 0 6px; }
+.keysel .opt { margin: 0 -6px; }
+.hint { font-size: 12px; color: var(--ink-3); margin: 0 0 4px; }
+td.key { white-space: nowrap; font-size: 13px; color: var(--ink-2); }
+td.key b { display: inline-block; min-width: 30px; color: var(--ink); font-weight: 800; }
+.nodata { color: var(--ink-3); }
+.no-bk th.bpm, .no-bk th.key, .no-bk td.bpm, .no-bk td.key { display: none; }
 
 /* Toolbar */
 .bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
@@ -188,7 +200,10 @@ dialog.sheet[open] { animation: up 260ms var(--ease); }
   .brand h1 { font-size: 28px; }
   .sortsel { margin-left: 0; }
   .sortsel span { display: none; }
-  .tabs button, .btn, .sortsel select { height: 44px; }
+  .tabs button, .btn, .sortsel select, .range input, .keysel select { height: 44px; }
+  td.bpm, td.key { order: 7; font-size: 13px; }
+  td.bpm::after { content: " BPM"; }
+  td.bpm.nov, td.key.nov { display: none; }
   .fam { height: 40px; }
   .opt { min-height: 44px; }
   .wb { height: 36px; }
@@ -237,7 +252,7 @@ dialog.sheet[open] { animation: up 260ms var(--ease); }
 </header>
 
 <div class="wrap">
-  <aside class="rail filters" id="rail" aria-label="Filters"></aside>
+  <aside class="rail filters" id="rail" aria-label="Filters"><div class="ranges" data-ranges></div><div id="railLists"></div></aside>
   <main>
     <div class="bar">
       <div class="tabs" role="tablist" aria-label="View">
@@ -250,6 +265,9 @@ dialog.sheet[open] { animation: up 260ms var(--ease); }
         <select id="sort" aria-label="Sort by">
           <option value="artist:asc">Artist A to Z</option>
           <option value="year:desc">Newest releases first</option>
+          <option value="bpm:asc">BPM, slowest first</option>
+          <option value="bpm:desc">BPM, fastest first</option>
+          <option value="key:asc">Key (Camelot order)</option>
           <option value="title:asc">Title A to Z</option>
           <option value="seconds:desc">Longest first</option>
           <option value="seconds:asc">Shortest first</option>
@@ -268,7 +286,7 @@ dialog.sheet[open] { animation: up 260ms var(--ease); }
 
 <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
   <div class="sheet-h"><h2 id="sheetTitle">Filters</h2><button class="btn" type="button" id="closeSheet" aria-label="Close filters"><svg class="i"><use href="#i-x"/></svg></button></div>
-  <div class="sheet-b filters" id="sheetBody"></div>
+  <div class="sheet-b filters" id="sheetBody"><div class="ranges" data-ranges></div><div id="sheetLists"></div></div>
   <div class="sheet-f"><button class="btn" type="button" id="doneSheet">Show songs</button></div>
 </dialog>
 
@@ -299,11 +317,23 @@ const songs = DATA.rows.map((r, i) => {
   return s;
 });
 
-const state = { q: "", fam: new Set(), genre: new Set(), crew: new Set(), version: new Set(), tier: new Set(), view: "all", sort: "artist:asc" };
+const state = { q: "", fam: new Set(), genre: new Set(), crew: new Set(), version: new Set(), tier: new Set(), view: "all", sort: "artist:asc",
+  range: { bpm: [null, null], len: [null, null], year: [null, null] }, key: "", mixable: true };
+// Camelot wheel: number + A (minor) / B (major), with the letter-name key for each.
+const CAMELOT = { "1A": "Ab minor", "2A": "Eb minor", "3A": "Bb minor", "4A": "F minor", "5A": "C minor", "6A": "G minor", "7A": "D minor", "8A": "A minor",
+  "9A": "E minor", "10A": "B minor", "11A": "F# minor", "12A": "Db minor", "1B": "B major", "2B": "F# major", "3B": "Db major", "4B": "Ab major",
+  "5B": "Eb major", "6B": "Bb major", "7B": "F major", "8B": "C major", "9B": "G major", "10B": "D major", "11B": "A major", "12B": "E major" };
+const camNum = (k) => parseInt(k, 10), camLet = (k) => k.slice(-1);
+const camOrder = (k) => k ? camNum(k) * 2 + (camLet(k) === "B" ? 1 : 0) : 999;
+function mixesWith(k) { // same key, one step either way on the wheel, and the relative major/minor
+  const n = camNum(k), l = camLet(k), up = n % 12 + 1, down = (n + 10) % 12 + 1;
+  return new Set([k, up + l, down + l, n + (l === "A" ? "B" : "A")]);
+}
 
 function fold(t) { return t.normalize("NFKC").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (t) => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmtBpm = (b) => (Math.round(b * 10) / 10).toString();
 const fmtLen = (s) => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 const dateFmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" });
 const coll = new Intl.Collator(undefined, { sensitivity: "base", numeric: true });
@@ -315,6 +345,12 @@ function matches(s, skip) {
   if (skip !== "crew" && state.crew.size && !s.scenes.some(c => state.crew.has(c))) return false;
   if (skip !== "version" && state.version.size && !state.version.has(s.version)) return false;
   if (skip !== "tier" && state.tier.size && !state.tier.has(s.tier)) return false;
+  const r = state.range;
+  if (r.bpm[0] != null || r.bpm[1] != null) { if (!s.bpm || (r.bpm[0] != null && s.bpm < r.bpm[0]) || (r.bpm[1] != null && s.bpm > r.bpm[1])) return false; }
+  if (r.len[0] != null && s.seconds < r.len[0] * 60) return false;
+  if (r.len[1] != null && s.seconds > r.len[1] * 60) return false;
+  if (r.year[0] != null || r.year[1] != null) { if (!s.year || (r.year[0] != null && s.year < r.year[0]) || (r.year[1] != null && s.year > r.year[1])) return false; }
+  if (state.key) { if (!s.key) return false; if (state.mixable ? !state.keySet.has(s.key) : s.key !== state.key) return false; }
   return true;
 }
 
@@ -326,11 +362,14 @@ function sorted(list) {
     title: (a, b) => coll.compare(a.title, b.title) || coll.compare(a.artist, b.artist),
     seconds: (a, b) => a.seconds - b.seconds,
     year: (a, b) => (a.year - b.year) || coll.compare(a.artist, b.artist),
+    bpm: (a, b) => ((a.bpm || 9999) - (b.bpm || 9999)) || coll.compare(a.artist, b.artist),
+    key: (a, b) => (camOrder(a.key) - camOrder(b.key)) || coll.compare(a.artist, b.artist),
     quality: (a, b) => (TIER_RANK[a.tier] - TIER_RANK[b.tier]) || coll.compare(a.artist, b.artist) * -1,
     genre: (a, b) => coll.compare(a.genre, b.genre) || coll.compare(a.artist, b.artist),
     version: (a, b) => coll.compare(a.version, b.version) || coll.compare(a.artist, b.artist),
   }[key];
-  return list.slice().sort((a, b) => cmp(a, b) * m);
+  const missing = (s) => (key === "bpm" && !s.bpm) || (key === "key" && !s.key) || (key === "year" && !s.year);
+  return list.slice().sort((a, b) => (missing(a) - missing(b)) || cmp(a, b) * m);
 }
 
 function row(s) {
@@ -339,6 +378,8 @@ function row(s) {
   return '<tr><td class="t"><span>' + esc(s.title) + '</span></td><td class="a"><span>' + esc(s.artist) + "</span></td>" +
     '<td class="g"><span class="tag" style="--band:' + s.fam.band + '">' + esc(s.genre) + "</span></td>" +
     '<td class="v">' + ver + '</td><td class="q">' + q + "</td>" +
+    (s.bpm ? '<td class="num bpm">' + fmtBpm(s.bpm) : '<td class="num bpm nov"><span class="nodata">-</span>') + "</td>" +
+    (s.key ? '<td class="key"><b>' + s.key + "</b> " + CAMELOT[s.key] : '<td class="key nov"><span class="nodata">-</span>') + "</td>" +
     '<td class="num len">' + fmtLen(s.seconds) + '</td><td class="num yr">' + (s.year || "") + "</td></tr>";
 }
 
@@ -346,7 +387,7 @@ function head() {
   const [key, dir] = state.sort.split(":");
   const col = (k, label, cls = "") => '<th class="' + cls + '"' + (k === key ? ' aria-sort="' + (dir === "asc" ? "ascending" : "descending") + '"' : "") +
     '><button type="button" data-sort="' + k + '">' + label + '<svg class="i arr" aria-hidden="true"><use href="#i-arrow"/></svg></button></th>';
-  return "<thead><tr>" + col("title", "Title") + col("artist", "Artist") + col("genre", "Genre") + col("version", "Version") + col("quality", "Quality") +
+  return "<thead><tr>" + col("title", "Title") + col("artist", "Artist") + col("genre", "Genre") + col("version", "Version") + col("quality", "Quality") + col("bpm", "BPM", "num bpm") + col("key", "Key", "key") +
     col("seconds", "Length", "num") + col("year", "Year", "num") + "</tr></thead>";
 }
 
@@ -415,8 +456,8 @@ function filtersHTML() {
 
 function renderFilters() {
   const html = filtersHTML();
-  $("#rail").innerHTML = html;
-  if ($("#sheet").open) $("#sheetBody").innerHTML = html;
+  $("#railLists").innerHTML = html;
+  if ($("#sheet").open) $("#sheetLists").innerHTML = html;
   const fc = countBy("fam", s => s.fam.id);
   $("#families").innerHTML = FAMILIES.map(f => '<button type="button" class="fam' + ((fc.get(f.id) || 0) ? '' : ' zero') + '" style="--band:' + f.band + '" data-fam="' + f.id + '" aria-pressed="' +
     state.fam.has(f.id) + '">' + esc(f.name) + "<small>" + (fc.get(f.id) || 0) + "</small></button>").join("");
@@ -429,6 +470,11 @@ function renderWorn() {
   state.crew.forEach(c => bands.push([CREWS.find(x => x.name === c).band, c, "crew", c]));
   state.version.forEach(v => bands.push(["#fff", v, "version", v]));
   state.tier.forEach(t => bands.push(["#fff", TIERS.find(x => x[0] === t)[1], "tier", t]));
+  const rl = (r, unit) => r[0] != null && r[1] != null ? r[0] + " to " + r[1] + unit : r[0] != null ? r[0] + unit + " and up" : "up to " + r[1] + unit;
+  if (state.range.bpm.some(v => v != null)) bands.push(["#fff", rl(state.range.bpm, " BPM"), "range", "bpm"]);
+  if (state.range.len.some(v => v != null)) bands.push(["#fff", rl(state.range.len, " min"), "range", "len"]);
+  if (state.range.year.some(v => v != null)) bands.push(["#fff", "Released " + rl(state.range.year, ""), "range", "year"]);
+  if (state.key) bands.push(["#fff", (state.mixable ? "Mixes with " : "Key ") + state.key, "key", state.key]);
   const wrap = $("#worn");
   const have = new Map([...wrap.children].filter(n => n.dataset.key).map(n => [n.dataset.key, n]));
   const keep = new Set();
@@ -442,7 +488,8 @@ function renderWorn() {
   wrap.innerHTML = html;
   // only bands that were just put on play the snap
   [...wrap.querySelectorAll(".wb")].forEach(n => { if (have.has(n.dataset.key)) n.style.animation = "none"; });
-  const nf = state.fam.size + state.genre.size + state.crew.size + state.version.size + state.tier.size;
+  const nf = state.fam.size + state.genre.size + state.crew.size + state.version.size + state.tier.size +
+    Object.values(state.range).filter(r => r.some(v => v != null)).length + (state.key ? 1 : 0);
   $("#openFilters span").textContent = nf ? "Filters (" + nf + ")" : "Filters";
 }
 
@@ -452,6 +499,8 @@ function writeHash() {
   ["fam", "genre", "crew", "version", "tier"].forEach(k => { if (state[k].size) p.set(k, [...state[k]].join("|")); });
   if (state.view !== "all") p.set("view", state.view);
   if (state.sort !== "artist:asc") p.set("sort", state.sort);
+  Object.entries(state.range).forEach(([k, r]) => { if (r.some(v => v != null)) p.set(k, r.map(v => v == null ? "" : v).join("-")); });
+  if (state.key) p.set("key", state.key + (state.mixable ? "" : "!"));
   const h = p.toString();
   history.replaceState(null, "", h ? "#" + h : location.pathname + location.search);
 }
@@ -461,10 +510,41 @@ function readHash() {
   ["fam", "genre", "crew", "version", "tier"].forEach(k => state[k] = new Set((p.get(k) || "").split("|").filter(Boolean)));
   if (["all", "genre", "crew"].includes(p.get("view"))) state.view = p.get("view");
   if (p.get("sort") && [...$("#sort").options].some(o => o.value === p.get("sort"))) state.sort = p.get("sort");
+  Object.keys(state.range).forEach(k => { const v = p.get(k); if (v) state.range[k] = v.split("-").map(x => x === "" || isNaN(+x) ? null : +x).slice(0, 2); });
+  const k = (p.get("key") || "").replace("!", ""); if (CAMELOT[k]) { state.key = k; state.mixable = !(p.get("key") || "").endsWith("!"); }
 }
 
+function clearAll() {
+  ["fam", "genre", "crew", "version", "tier"].forEach(k => state[k].clear());
+  Object.keys(state.range).forEach(k => state.range[k] = [null, null]); state.key = ""; syncRanges();
+}
+function rangesHTML() {
+  const ext = (f) => { const v = songs.map(f).filter(Boolean); return v.length ? [Math.min(...v), Math.max(...v)] : [0, 0]; };
+  const bpm = ext(s => s.bpm), yr = ext(s => s.year), len = ext(s => s.seconds);
+  const range = (k, label, lo, hi, step) => '<h2 id="h-' + k + '">' + label + '</h2><div class="range" role="group" aria-labelledby="h-' + k + '">' +
+    '<input type="number" inputmode="decimal" step="' + step + '" data-range="' + k + '" data-end="0" placeholder="' + lo + '" aria-label="' + label + ' from">' +
+    '<span>to</span><input type="number" inputmode="decimal" step="' + step + '" data-range="' + k + '" data-end="1" placeholder="' + hi + '" aria-label="' + label + ' to"></div>';
+  const keys = Object.keys(CAMELOT).filter(k => songs.some(s => s.key === k)).sort((a, b) => camOrder(a) - camOrder(b));
+  let h = "";
+  if (keys.length) {
+    h += range("bpm", "BPM", Math.floor(bpm[0]), Math.ceil(bpm[1]), "1");
+    h += '<h2 id="h-key">Key</h2><div class="keysel"><select data-keysel aria-labelledby="h-key"><option value="">Any key</option>' +
+      keys.map(k => '<option value="' + k + '">' + k + " (" + CAMELOT[k] + ")</option>").join("") + "</select>" +
+      '<label class="opt"><input type="checkbox" data-mixable checked><span>Include keys that mix well</span></label>' +
+      '<p class="hint">Adds one step either way on the Camelot wheel, plus the relative major or minor.</p></div>';
+  }
+  h += range("len", "Length in minutes", Math.floor(len[0] / 60), Math.ceil(len[1] / 60), "0.5");
+  h += range("year", "Release year", yr[0], yr[1], "1");
+  return h;
+}
+function syncRanges() {
+  document.querySelectorAll("[data-range]").forEach(i => { const v = state.range[i.dataset.range][+i.dataset.end]; if (document.activeElement !== i) i.value = v == null ? "" : v; });
+  document.querySelectorAll("[data-keysel]").forEach(s => s.value = state.key);
+  document.querySelectorAll("[data-mixable]").forEach(c => c.checked = state.mixable);
+}
 function update(opts = {}) {
   state.qWords = fold(state.q).split(/\s+/).filter(Boolean);
+  state.keySet = state.key ? mixesWith(state.key) : null;
   $("#searchbox").classList.toggle("has-q", !!state.q);
   renderFilters(); renderWorn(); renderList();
   if (!opts.noHash) writeHash();
@@ -475,6 +555,21 @@ function syncControls() {
   document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.view === state.view)));
 }
 
+let rt; const pending = new Map();
+document.addEventListener("input", e => {
+  const i = e.target;
+  if (!i.dataset || !i.dataset.range) return;
+  pending.set(i.dataset.range + ":" + i.dataset.end, i.value.trim());
+  clearTimeout(rt);
+  rt = setTimeout(() => {
+    pending.forEach((v, k) => { const [r, end] = k.split(":"); state.range[r][+end] = v === "" || isNaN(+v) ? null : +v; });
+    pending.clear(); syncRanges(); update();
+  }, 250);
+});
+document.addEventListener("change", e => {
+  if (e.target.matches && e.target.matches("[data-keysel]")) { state.key = e.target.value; syncRanges(); update(); }
+  if (e.target.matches && e.target.matches("[data-mixable]")) { state.mixable = e.target.checked; syncRanges(); update(); }
+});
 let t;
 $("#q").addEventListener("input", e => { clearTimeout(t); t = setTimeout(() => { state.q = e.target.value.trim(); update(); }, 90); });
 $("#clear").addEventListener("click", () => { state.q = ""; $("#q").value = ""; update(); $("#q").focus(); });
@@ -488,11 +583,17 @@ document.addEventListener("click", e => {
   const fam = e.target.closest("[data-fam]");
   if (fam) { const id = fam.dataset.fam; state.fam.has(id) ? state.fam.delete(id) : state.fam.add(id); update(); return; }
   const wb = e.target.closest(".wb");
-  if (wb) { state[wb.dataset.group].delete(wb.dataset.value); update(); return; }
+  if (wb) {
+    const g = wb.dataset.group;
+    if (g === "range") state.range[wb.dataset.value] = [null, null];
+    else if (g === "key") state.key = "";
+    else state[g].delete(wb.dataset.value);
+    syncRanges(); update(); return;
+  }
   const th = e.target.closest("[data-sort]");
   if (th) {
     const k = th.dataset.sort, [key, dir] = state.sort.split(":");
-    const def = ["year", "seconds", "quality"].includes(k) ? "desc" : "asc";
+    const def = ["year", "seconds", "quality"].includes(k) && k !== "bpm" ? "desc" : "asc";
     state.sort = k + ":" + (k === key ? (dir === "asc" ? "desc" : "asc") : def);
     if (![...$("#sort").options].some(o => o.value === state.sort)) {
       const o = document.createElement("option"); o.value = state.sort; o.dataset.extra = "1";
@@ -501,21 +602,26 @@ document.addEventListener("click", e => {
     $("#sort").value = state.sort; update(); return;
   }
   const act = e.target.closest("[data-act]");
-  if (act && act.dataset.act === "reset") { state.q = ""; ["fam", "genre", "crew", "version", "tier"].forEach(k => state[k].clear()); syncControls(); update(); $("#q").focus(); }
-  if (act && act.dataset.act === "clearFilters") { ["fam", "genre", "crew", "version", "tier"].forEach(k => state[k].clear()); update(); }
+  if (act && act.dataset.act === "reset") { state.q = ""; clearAll(); syncControls(); update(); $("#q").focus(); }
+  if (act && act.dataset.act === "clearFilters") { clearAll(); update(); }
 });
 document.addEventListener("keydown", e => {
   if (e.key === "/" && document.activeElement !== $("#q") && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $("#q").focus(); }
   if (e.key === "Escape" && document.activeElement === $("#q") && state.q) { state.q = ""; $("#q").value = ""; update(); }
 });
-$("#openFilters").addEventListener("click", () => { $("#sheetBody").innerHTML = filtersHTML(); $("#sheet").showModal(); });
+$("#openFilters").addEventListener("click", () => { $("#sheetLists").innerHTML = filtersHTML(); syncRanges(); $("#sheet").showModal(); });
 $("#closeSheet").addEventListener("click", () => $("#sheet").close());
 $("#doneSheet").addEventListener("click", () => $("#sheet").close());
 
 const updated = new Date(DATA.updated * 1000);
 $("#meta").textContent = songs.length + " songs on Benson's laptop, updated " + dateFmt.format(updated);
 $("#foot").textContent = "Song files live on Benson's laptop. This page lists them and plays nothing.";
-readHash(); syncControls(); update({ noHash: true });
+if (!songs.some(s => s.bpm || s.key)) {
+  document.body.classList.add("no-bk");
+  [...$("#sort").options].forEach(o => { if (/^(bpm|key):/.test(o.value)) o.remove(); });
+}
+document.querySelectorAll("[data-ranges]").forEach(el => el.innerHTML = rangesHTML());
+readHash(); syncControls(); syncRanges(); update({ noHash: true });
 if (matchMedia("(min-width: 901px)").matches) $("#q").focus({ preventScroll: true });
 </script>
 </body>

@@ -8,7 +8,7 @@ The output is the unlocked page; tools/encrypt.js locks it before it is publishe
 import json, os, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FIELDS = ["artist", "title", "genre", "family", "scenes", "version", "tier", "quality", "ext", "seconds", "year"]
+FIELDS = ["artist", "title", "genre", "family", "scenes", "version", "tier", "quality", "ext", "seconds", "year", "bpm", "key"]
 
 def main():
     src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "data", "songs.json")
