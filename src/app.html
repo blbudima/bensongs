@@ -80,6 +80,8 @@ svg.i { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none;
   transition: transform 150ms var(--ease), box-shadow 150ms var(--ease); }
 .fam small { font-weight: 600; font-size: 12px; opacity: .8; }
 .fam:hover { transform: translateY(-1px); }
+.fam.zero { background: color-mix(in srgb, var(--band) 35%, var(--ground)); border-color: var(--ink-3); color: var(--ink-2); }
+.fam.zero small { opacity: 1; color: var(--ink-3); }
 .fam[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ink); outline: 2px solid #FFFDFB; outline-offset: -6px; }
 
 /* Body layout */
@@ -139,7 +141,7 @@ thead th[aria-sort="descending"] .arr { transform: rotate(180deg); }
 th.num, td.num { text-align: right; }
 th.num button { justify-content: flex-end; }
 tbody td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-tbody tr:hover td { background: #FBFCF8; }
+@media (hover: hover) and (min-width: 901px) { tbody tr:hover td { background: #FBFCF8; } }
 td.t { font-weight: 700; min-width: 220px; }
 td.a { color: var(--ink-2); max-width: 260px; }
 td.a span, td.t span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -186,6 +188,10 @@ dialog.sheet[open] { animation: up 260ms var(--ease); }
   .brand h1 { font-size: 28px; }
   .sortsel { margin-left: 0; }
   .sortsel span { display: none; }
+  .tabs button, .btn, .sortsel select { height: 44px; }
+  .fam { height: 40px; }
+  .opt { min-height: 44px; }
+  .wb { height: 36px; }
   thead { display: none; }
   table, tbody { display: block; }
   tbody tr { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; padding: 10px 2px 11px; border-bottom: 1px solid var(--line); }
@@ -223,7 +229,7 @@ dialog.sheet[open] { animation: up 260ms var(--ease); }
     <div class="search" id="searchbox">
       <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
       <label class="sr" for="q">Search songs by title or artist</label>
-      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search a song or artist">
+      <input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Search a song or artist">
       <button class="clear" id="clear" type="button" aria-label="Clear search"><svg class="i"><use href="#i-x"/></svg></button>
     </div>
     <div class="families" id="families" role="group" aria-label="Genre families"></div>
@@ -412,7 +418,7 @@ function renderFilters() {
   $("#rail").innerHTML = html;
   if ($("#sheet").open) $("#sheetBody").innerHTML = html;
   const fc = countBy("fam", s => s.fam.id);
-  $("#families").innerHTML = FAMILIES.map(f => '<button type="button" class="fam" style="--band:' + f.band + '" data-fam="' + f.id + '" aria-pressed="' +
+  $("#families").innerHTML = FAMILIES.map(f => '<button type="button" class="fam' + ((fc.get(f.id) || 0) ? '' : ' zero') + '" style="--band:' + f.band + '" data-fam="' + f.id + '" aria-pressed="' +
     state.fam.has(f.id) + '">' + esc(f.name) + "<small>" + (fc.get(f.id) || 0) + "</small></button>").join("");
 }
 

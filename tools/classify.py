@@ -112,6 +112,7 @@ def classify(scan):
         # Remixers or flippers named in brackets of the title win the genre.
         bracket = " ".join(re.findall(r"[\(\[]([^\)\]]*)[\)\]]", title))
         remixers = [a for a in long_names if re.search(r"(?<![\w])" + re.escape(a) + r"(?![\w])", norm(bracket))]
+        remixers += [a for a in long_names if a not in remixers and re.search(r"(?<![\w])" + re.escape(a) + r"'?s?\s+(remix|rmx|flip|edit|bootleg|vip|re-edit)", norm(title))]
         in_title = [a for a in long_names if re.search(r"(?<![\w])" + re.escape(a) + r"(?![\w])", norm(title))]
         genre, scenes, source = None, [], "tag"
         for a in remixers:

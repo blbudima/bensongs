@@ -27,7 +27,9 @@ PY
 for f in artists.tsv overrides.tsv crews.json; do node tools/private.js encrypt "data/$f" "rules/$f.enc"; done
 python3 -I tools/rekordbox_xml.py data/songs.json build/bensongs-rekordbox.xml
 if [ "$PUSH" = 1 ]; then
-  git add index.html rules/ src/ tools/*.py tools/*.js tools/*.sh tools/lock.html tools/package*.json assets/ favicon.svg README.md PRODUCT.md DESIGN.md .impeccable/ .staticrypt.json .gitignore 2>/dev/null || true
+  for f in index.html rules src tools/*.py tools/*.js tools/*.sh tools/lock.html tools/package.json tools/package-lock.json assets favicon.svg README.md PRODUCT.md DESIGN.md .impeccable/surfaces .impeccable/design.json .staticrypt.json .gitignore; do
+    [ -e "$f" ] && git add "$f"
+  done
   n=$(python3 -I -c "import json;print(len(json.load(open('data/songs.json'))))")
   git -c user.name="Benson Budiman" -c user.email="35363246+blbudima@users.noreply.github.com" commit -q -m "Update song list ($n songs)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" || echo "nothing changed"
   git push -q origin HEAD:main
