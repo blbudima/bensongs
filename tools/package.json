@@ -1,0 +1,6 @@
+{
+  "name": "bensongs-tools",
+  "private": true,
+  "description": "Builds and password-locks the bensongs page",
+  "dependencies": { "staticrypt": "3.5.4" }
+}

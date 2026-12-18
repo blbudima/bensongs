@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FF5B1F">
+<title>bensongs</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+  src: url("assets/fonts/archivo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+  src: url("assets/fonts/archivo-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+  src: url("assets/fonts/archivo-vietnamese.woff2") format("woff2");
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+
+:root {
+  --ground: #F5F6F2;
+  --panel: #ECEEE8;
+  --line: #D5D8D0;
+  --ink: #1D1A33;
+  --ink-2: #4E4B63;
+  --ink-3: #6E6B80;
+  --shell: #FF5B1F;
+  --shell-ink: #1D1A33;
+  --focus: #1D1A33;
+  --b-bass: #B6F03C;
+  --b-house: #FFB01F;
+  --b-club: #FF4FA3;
+  --b-electronica: #34CBEF;
+  --b-pop: #FFE341;
+  --b-hiphop: #A98CFF;
+  --b-other: #C7CCD3;
+  --font: "Archivo", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Apple SD Gothic Neo", "PingFang SC", "Noto Sans JP", "Noto Sans KR", system-ui, sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius: 6px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.4;
+  font-variant-numeric: tabular-nums; caret-color: var(--shell); }
+::selection { background: var(--b-pop); color: var(--ink); }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+svg.i { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The shell: the orange wristband across the top */
+.shell { background: var(--shell); color: var(--shell-ink); position: relative; }
+.shell::after { /* perforation line along the band's lower edge */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+  background: radial-gradient(circle at 4px 4px, var(--ground) 1.6px, transparent 2px) 0 0 / 10px 8px repeat-x; }
+.shell-in { max-width: 1320px; margin: 0 auto; padding: 18px 24px 26px; display: grid; gap: 14px; }
+.brand { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.brand h1 { margin: 0; font-size: 34px; line-height: 1; font-weight: 900; font-stretch: 70%; letter-spacing: -0.01em; }
+.brand p { margin: 0; font-size: 14px; font-weight: 600; color: #3A1A10; }
+.search { position: relative; }
+.search svg.i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--ink); }
+.search input { width: 100%; height: 56px; border: 2px solid var(--ink); border-radius: var(--radius); background: #FFFDFB;
+  padding: 0 52px 0 48px; font-size: 19px; font-weight: 500; }
+.search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.search input::placeholder { color: #6F6578; }
+.search input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.search .clear { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border: 0; border-radius: 4px;
+  background: transparent; display: none; align-items: center; justify-content: center; cursor: pointer; }
+.search .clear:hover { background: #F1E7E0; }
+.search.has-q .clear { display: flex; }
+
+/* Family strip: quick genre-family wristbands under the search */
+.families { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.families::-webkit-scrollbar { display: none; }
+.fam { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px 0 16px; border: 2px solid var(--ink);
+  border-radius: 4px; background: var(--band); cursor: pointer; font-weight: 700; font-stretch: 80%; font-size: 14px; position: relative;
+  -webkit-mask: radial-gradient(circle at 0 50%, transparent 5px, #000 5.5px); mask: radial-gradient(circle at 0 50%, transparent 5px, #000 5.5px);
+  transition: transform 150ms var(--ease), box-shadow 150ms var(--ease); }
+.fam small { font-weight: 600; font-size: 12px; opacity: .8; }
+.fam:hover { transform: translateY(-1px); }
+.fam[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ink); outline: 2px solid #FFFDFB; outline-offset: -6px; }
+
+/* Body layout */
+.wrap { max-width: 1320px; margin: 0 auto; padding: 20px 24px 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 32px; align-items: start; }
+.rail { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; padding-right: 6px; scrollbar-width: thin; }
+.filters h2 { font-size: 13px; font-weight: 800; font-stretch: 80%; margin: 22px 0 8px; color: var(--ink-2); }
+.filters h2:first-child { margin-top: 4px; }
+.filters .fam-h { font-size: 12px; font-weight: 700; color: var(--ink-3); margin: 12px 0 4px; }
+.opt { display: flex; align-items: center; gap: 10px; min-height: 32px; padding: 2px 6px; margin: 0 -6px; border-radius: 4px; cursor: pointer; font-size: 14px; }
+.opt:hover { background: var(--panel); }
+.opt input { appearance: none; width: 18px; height: 18px; margin: 0; border: 2px solid var(--ink); border-radius: 3px; display: grid; place-items: center; flex: none; background: #fff; }
+.opt input:checked { background: var(--ink); }
+.opt input:checked::after { content: ""; width: 9px; height: 5px; border: 2px solid #fff; border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg); }
+.opt .sw { width: 10px; height: 18px; border-radius: 2px; background: var(--band); border: 1.5px solid var(--ink); flex: none; }
+.opt .n { margin-left: auto; color: var(--ink-3); font-size: 13px; }
+.opt.zero { color: var(--ink-3); }
+.filters .reset { margin-top: 18px; }
+
+/* Toolbar */
+.bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.tabs { display: inline-flex; border: 2px solid var(--ink); border-radius: var(--radius); overflow: hidden; }
+.tabs button { border: 0; background: transparent; padding: 0 14px; height: 36px; font-weight: 700; font-size: 14px; cursor: pointer; }
+.tabs button + button { border-left: 2px solid var(--ink); }
+.tabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
+.tabs button:not([aria-selected="true"]):hover { background: var(--panel); }
+.sortsel { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); margin-left: auto; }
+.sortsel select { height: 36px; border: 2px solid var(--ink); border-radius: var(--radius); background: #fff; padding: 0 10px; font-weight: 600; color: var(--ink); }
+.btn { height: 36px; padding: 0 14px; border: 2px solid var(--ink); border-radius: var(--radius); background: #fff; font-weight: 700; font-size: 14px;
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.btn:hover { background: var(--panel); }
+.only-m { display: none; }
+
+/* Result line and the wristbands you have on */
+.status { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 36px; margin-bottom: 8px; }
+.count { font-size: 18px; font-weight: 800; font-stretch: 85%; margin-right: 4px; }
+.worn { display: flex; gap: 8px; flex-wrap: wrap; }
+.wb { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 4px 0 14px; border: 2px solid var(--ink); border-radius: 4px;
+  background: var(--band, #fff); font-weight: 700; font-stretch: 85%; font-size: 13px; cursor: pointer;
+  -webkit-mask: radial-gradient(circle at 0 50%, transparent 4.5px, #000 5px); mask: radial-gradient(circle at 0 50%, transparent 4.5px, #000 5px);
+  animation: snap 260ms var(--ease) both; }
+.wb .x { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 3px; }
+.wb:hover .x { background: rgba(29, 26, 51, .14); }
+.wb svg.i { width: 14px; height: 14px; }
+@keyframes snap { from { clip-path: inset(0 100% 0 0); transform: translateX(-6px); } to { clip-path: inset(0 0 0 0); transform: none; } }
+.linkbtn { border: 0; background: none; padding: 4px 2px; font-weight: 700; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; color: var(--ink-2); }
+
+/* Song table */
+table { width: 100%; border-collapse: collapse; }
+thead th { position: sticky; top: 0; z-index: 2; background: var(--ground); text-align: left; font-size: 12px; font-weight: 800; color: var(--ink-2);
+  border-bottom: 2px solid var(--ink); padding: 0; white-space: nowrap; }
+thead th button { border: 0; background: none; width: 100%; text-align: inherit; padding: 10px 10px 8px; font-weight: 800; font-size: 12px; color: inherit; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+thead th button:hover { color: var(--ink); }
+thead th[aria-sort] button { color: var(--ink); }
+thead th .arr { width: 12px; height: 12px; opacity: 0; }
+thead th[aria-sort] .arr { opacity: 1; }
+thead th[aria-sort="descending"] .arr { transform: rotate(180deg); }
+th.num, td.num { text-align: right; }
+th.num button { justify-content: flex-end; }
+tbody td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tbody tr:hover td { background: #FBFCF8; }
+td.t { font-weight: 700; min-width: 220px; }
+td.a { color: var(--ink-2); max-width: 260px; }
+td.a span, td.t span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+td.q { font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+td.num { color: var(--ink-2); font-size: 14px; white-space: nowrap; }
+.tag { display: inline-flex; align-items: center; height: 22px; padding: 0 8px 0 11px; border-radius: 3px; border: 1.5px solid var(--ink); background: var(--band);
+  font-size: 12px; font-weight: 700; font-stretch: 85%; white-space: nowrap;
+  -webkit-mask: radial-gradient(circle at 0 50%, transparent 3.5px, #000 4px); mask: radial-gradient(circle at 0 50%, transparent 3.5px, #000 4px); }
+.ver { font-size: 13px; font-weight: 600; white-space: nowrap; }
+.ver.orig { color: var(--ink-3); font-weight: 500; }
+.ll { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 3px; background: var(--ink); color: #fff; font-size: 11px; font-weight: 700; vertical-align: 1px; }
+.low { color: #A33A12; }
+
+/* Grouped views: each group opens with its full wristband */
+.group { margin-top: 28px; }
+.group:first-child { margin-top: 6px; }
+.ghead { display: flex; align-items: baseline; gap: 12px; padding: 10px 14px 10px 22px; background: var(--band); border: 2px solid var(--ink); border-radius: 5px;
+  -webkit-mask: radial-gradient(circle at 0 50%, transparent 7px, #000 7.5px); mask: radial-gradient(circle at 0 50%, transparent 7px, #000 7.5px); }
+.ghead h3 { margin: 0; font-size: 22px; line-height: 1.1; font-weight: 900; font-stretch: 72%; }
+.ghead span { font-weight: 700; font-size: 14px; }
+.ghead p { margin: 0 0 0 auto; font-size: 13px; font-weight: 600; color: #2E2A45; }
+
+.empty { padding: 48px 8px; max-width: 520px; }
+.empty h3 { margin: 0 0 6px; font-size: 22px; font-weight: 900; font-stretch: 75%; }
+.empty p { margin: 0 0 16px; color: var(--ink-2); }
+
+footer { max-width: 1320px; margin: 0 auto; padding: 0 24px 40px; color: var(--ink-3); font-size: 13px; }
+
+dialog.sheet { border: 0; padding: 0; width: 100%; max-width: 100%; max-height: 88vh; margin: auto 0 0; border-radius: 12px 12px 0 0; background: var(--ground); color: var(--ink); }
+dialog.sheet::backdrop { background: rgba(29, 26, 51, .45); }
+dialog.sheet[open] { animation: up 260ms var(--ease); }
+@keyframes up { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
+.sheet-h { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 2px solid var(--ink); position: sticky; top: 0; background: var(--ground); z-index: 1; }
+.sheet-h h2 { margin: 0; font-size: 20px; font-weight: 900; font-stretch: 75%; }
+.sheet-b { padding: 4px 18px 24px; }
+.sheet-f { position: sticky; bottom: 0; padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); background: var(--ground); border-top: 1px solid var(--line); }
+.sheet-f .btn { width: 100%; justify-content: center; height: 46px; background: var(--ink); color: #fff; }
+
+@media (max-width: 900px) {
+  .wrap { grid-template-columns: 1fr; padding: 14px 14px 48px; }
+  .shell-in { padding: 14px 14px 22px; }
+  .rail { display: none; }
+  .only-m { display: inline-flex; }
+  .brand h1 { font-size: 28px; }
+  .sortsel { margin-left: 0; }
+  .sortsel span { display: none; }
+  thead { display: none; }
+  table, tbody { display: block; }
+  tbody tr { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; padding: 10px 2px 11px; border-bottom: 1px solid var(--line); }
+  tbody td { display: block; padding: 0; border: 0; }
+  td.t { order: 1; flex: 1 1 0; min-width: 0; font-size: 16px; }
+  td.num.len { order: 2; align-self: flex-start; padding-top: 2px; }
+  td.a { order: 3; flex: 0 0 100%; max-width: none; font-size: 14px; margin-bottom: 4px; }
+  td.g { order: 4; } td.v { order: 5; } td.q { order: 6; }
+  td.yr { display: none; }
+  .ghead h3 { font-size: 19px; }
+  .ghead p { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wb { animation: fade 160ms linear both; }
+  dialog.sheet[open] { animation: fade 160ms linear; }
+  .fam, .fam:hover { transition: none; transform: none; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+</svg>
+
+<header class="shell">
+  <div class="shell-in">
+    <div class="brand">
+      <h1>bensongs</h1>
+      <p id="meta"></p>
+    </div>
+    <div class="search" id="searchbox">
+      <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+      <label class="sr" for="q">Search songs by title or artist</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search a song or artist">
+      <button class="clear" id="clear" type="button" aria-label="Clear search"><svg class="i"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="families" id="families" role="group" aria-label="Genre families"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <aside class="rail filters" id="rail" aria-label="Filters"></aside>
+  <main>
+    <div class="bar">
+      <div class="tabs" role="tablist" aria-label="View">
+        <button role="tab" data-view="all" aria-selected="true">All songs</button>
+        <button role="tab" data-view="genre" aria-selected="false">By genre</button>
+        <button role="tab" data-view="crew" aria-selected="false">By crew</button>
+      </div>
+      <button class="btn only-m" id="openFilters" type="button"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg><span>Filters</span></button>
+      <label class="sortsel"><span>Sort by</span>
+        <select id="sort" aria-label="Sort by">
+          <option value="artist:asc">Artist A to Z</option>
+          <option value="year:desc">Newest releases first</option>
+          <option value="title:asc">Title A to Z</option>
+          <option value="seconds:desc">Longest first</option>
+          <option value="seconds:asc">Shortest first</option>
+          <option value="quality:desc">Best quality first</option>
+        </select>
+      </label>
+    </div>
+    <div class="status" aria-live="polite">
+      <span class="count" id="count"></span>
+      <div class="worn" id="worn"></div>
+    </div>
+    <div id="list"></div>
+  </main>
+</div>
+<footer id="foot"></footer>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+  <div class="sheet-h"><h2 id="sheetTitle">Filters</h2><button class="btn" type="button" id="closeSheet" aria-label="Close filters"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="sheet-b filters" id="sheetBody"></div>
+  <div class="sheet-f"><button class="btn" type="button" id="doneSheet">Show songs</button></div>
+</dialog>
+
+<script>
+const DATA = /*SONGS*/null;
+
+const FAMILIES = [
+  { id: "bass", name: "Bass", band: "var(--b-bass)", genres: ["Bass House", "Trap / Wave", "Dubstep", "Drum & Bass", "Hard Dance / Hardcore"] },
+  { id: "house", name: "House and festival", band: "var(--b-house)", genres: ["Tech House", "House", "Mainstage"] },
+  { id: "club", name: "Hyperpop and club", band: "var(--b-club)", genres: ["Hyperpop", "Bass / Club"] },
+  { id: "electronica", name: "Electronica", band: "var(--b-electronica)", genres: ["Electronica"] },
+  { id: "pop", name: "Pop", band: "var(--b-pop)", genres: ["Pop", "K-Pop", "J-Pop / Anime", "C-Pop", "Latin"] },
+  { id: "hiphop", name: "Hip-hop and R&B", band: "var(--b-hiphop)", genres: ["Hip-Hop", "R&B"] },
+  { id: "other", name: "Rock and more", band: "var(--b-other)", genres: ["Rock", "Alternative / Indie", "Soundtrack & Game", "Jazz", "Kids & Novelty"] },
+];
+const CREWS = DATA.crews;
+const VERSIONS = ["Original", "Remix", "Edit / Flip", "Mashup", "Bootleg", "VIP", "Extended", "Live / ID", "Instrumental", "Cover"];
+const TIERS = [["Lossless", "Lossless (WAV, FLAC)"], ["High", "High (240 kbps and up)"], ["Standard", "Standard (160 to 239 kbps)"], ["Low", "Low (under 160 kbps)"]];
+const TIER_RANK = { Lossless: 3, High: 2, Standard: 1, Low: 0 };
+const GENRE_FAMILY = {};
+FAMILIES.forEach(f => f.genres.forEach(g => GENRE_FAMILY[g] = f));
+
+const songs = DATA.rows.map((r, i) => {
+  const s = { id: i };
+  DATA.fields.forEach((f, j) => s[f] = r[j]);
+  s.fam = GENRE_FAMILY[s.genre] || FAMILIES[6];
+  s.hay = fold(s.artist + " " + s.title + " " + s.genre + " " + s.version);
+  return s;
+});
+
+const state = { q: "", fam: new Set(), genre: new Set(), crew: new Set(), version: new Set(), tier: new Set(), view: "all", sort: "artist:asc" };
+
+function fold(t) { return t.normalize("NFKC").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmtLen = (s) => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+const dateFmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" });
+const coll = new Intl.Collator(undefined, { sensitivity: "base", numeric: true });
+
+function matches(s, skip) {
+  if (state.q) { for (const w of state.qWords) if (!s.hay.includes(w)) return false; }
+  if (skip !== "fam" && state.fam.size && !state.fam.has(s.fam.id)) return false;
+  if (skip !== "genre" && state.genre.size && !state.genre.has(s.genre)) return false;
+  if (skip !== "crew" && state.crew.size && !s.scenes.some(c => state.crew.has(c))) return false;
+  if (skip !== "version" && state.version.size && !state.version.has(s.version)) return false;
+  if (skip !== "tier" && state.tier.size && !state.tier.has(s.tier)) return false;
+  return true;
+}
+
+function sorted(list) {
+  const [key, dir] = state.sort.split(":");
+  const m = dir === "desc" ? -1 : 1;
+  const cmp = {
+    artist: (a, b) => coll.compare(a.artist, b.artist) || coll.compare(a.title, b.title),
+    title: (a, b) => coll.compare(a.title, b.title) || coll.compare(a.artist, b.artist),
+    seconds: (a, b) => a.seconds - b.seconds,
+    year: (a, b) => (a.year - b.year) || coll.compare(a.artist, b.artist),
+    quality: (a, b) => (TIER_RANK[a.tier] - TIER_RANK[b.tier]) || coll.compare(a.artist, b.artist) * -1,
+    genre: (a, b) => coll.compare(a.genre, b.genre) || coll.compare(a.artist, b.artist),
+    version: (a, b) => coll.compare(a.version, b.version) || coll.compare(a.artist, b.artist),
+  }[key];
+  return list.slice().sort((a, b) => cmp(a, b) * m);
+}
+
+function row(s) {
+  const ver = s.version === "Original" ? '<span class="ver orig">Original</span>' : '<span class="ver">' + esc(s.version) + "</span>";
+  const q = s.tier === "Lossless" ? esc(s.quality) + '<span class="ll">Lossless</span>' : (s.tier === "Low" ? '<span class="low">' + esc(s.quality) + "</span>" : esc(s.quality));
+  return '<tr><td class="t"><span>' + esc(s.title) + '</span></td><td class="a"><span>' + esc(s.artist) + "</span></td>" +
+    '<td class="g"><span class="tag" style="--band:' + s.fam.band + '">' + esc(s.genre) + "</span></td>" +
+    '<td class="v">' + ver + '</td><td class="q">' + q + "</td>" +
+    '<td class="num len">' + fmtLen(s.seconds) + '</td><td class="num yr">' + (s.year || "") + "</td></tr>";
+}
+
+function head() {
+  const [key, dir] = state.sort.split(":");
+  const col = (k, label, cls = "") => '<th class="' + cls + '"' + (k === key ? ' aria-sort="' + (dir === "asc" ? "ascending" : "descending") + '"' : "") +
+    '><button type="button" data-sort="' + k + '">' + label + '<svg class="i arr" aria-hidden="true"><use href="#i-arrow"/></svg></button></th>';
+  return "<thead><tr>" + col("title", "Title") + col("artist", "Artist") + col("genre", "Genre") + col("version", "Version") + col("quality", "Quality") +
+    col("seconds", "Length", "num") + col("year", "Year", "num") + "</tr></thead>";
+}
+
+function table(list) {
+  return "<table>" + head() + "<tbody>" + list.map(row).join("") + "</tbody></table>";
+}
+
+function renderList() {
+  const hits = songs.filter(s => matches(s));
+  const list = sorted(hits);
+  const el = $("#list");
+  $("#count").textContent = hits.length === songs.length ? songs.length + " songs" : hits.length + " of " + songs.length + " songs";
+  if (!hits.length) {
+    const askQ = state.q ? "No match for \u201c" + esc(state.q) + "\u201d." : "No songs match these filters.";
+    el.innerHTML = '<div class="empty"><h3>' + askQ + "</h3><p>" +
+      (state.q ? "Benson doesn't have it yet, or it's spelled differently. Try only the artist, or part of the title." : "Take a wristband off to see more songs.") +
+      '</p><button class="btn" type="button" data-act="reset">Clear search and filters</button></div>';
+    return;
+  }
+  if (state.view === "all") { el.innerHTML = table(list); return; }
+  let html = "";
+  if (state.view === "genre") {
+    FAMILIES.forEach(f => f.genres.forEach(g => {
+      const items = list.filter(s => s.genre === g);
+      if (!items.length) return;
+      html += '<section class="group"><div class="ghead" style="--band:' + f.band + '"><h3>' + esc(g) + "</h3><span>" + items.length + "</span></div>" + table(items) + "</section>";
+    }));
+  } else {
+    CREWS.forEach(c => {
+      const items = list.filter(s => s.scenes.includes(c.name));
+      if (!items.length) return;
+      html += '<section class="group"><div class="ghead" style="--band:' + c.band + '"><h3>' + esc(c.name) + "</h3><span>" + items.length + "</span><p>" + esc(c.note) + "</p></div>" + table(items) + "</section>";
+    });
+    const rest = list.filter(s => !s.scenes.length);
+    if (rest.length) html += '<section class="group"><div class="ghead" style="--band:#fff"><h3>No crew yet</h3><span>' + rest.length + "</span></div>" + table(rest) + "</section>";
+  }
+  el.innerHTML = html;
+}
+
+function countBy(skip, fn) {
+  const m = new Map();
+  for (const s of songs) if (matches(s, skip)) for (const k of [].concat(fn(s))) m.set(k, (m.get(k) || 0) + 1);
+  return m;
+}
+
+function opt(group, value, label, n, band) {
+  const id = "f-" + group + "-" + value.replace(/[^a-z0-9]/gi, "_");
+  return '<label class="opt' + (n ? "" : " zero") + '" for="' + id + '"><input type="checkbox" id="' + id + '" data-group="' + group + '" value="' + esc(value) + '"' +
+    (state[group].has(value) ? " checked" : "") + ">" + (band ? '<span class="sw" style="--band:' + band + '"></span>' : "") +
+    "<span>" + esc(label) + '</span><span class="n">' + n + "</span></label>";
+}
+
+function filtersHTML() {
+  const g = countBy("genre", s => s.genre), c = countBy("crew", s => s.scenes), v = countBy("version", s => s.version), t = countBy("tier", s => s.tier);
+  let h = "<h2>Genre</h2>";
+  FAMILIES.forEach(f => {
+    const present = f.genres.filter(x => songs.some(s => s.genre === x));
+    if (!present.length) return;
+    h += '<div class="fam-h">' + esc(f.name) + "</div>" + present.map(x => opt("genre", x, x, g.get(x) || 0, f.band)).join("");
+  });
+  h += "<h2>Crew</h2>" + CREWS.map(x => opt("crew", x.name, x.name, c.get(x.name) || 0, x.band)).join("");
+  h += "<h2>Version</h2>" + VERSIONS.filter(x => songs.some(s => s.version === x)).map(x => opt("version", x, x, v.get(x) || 0)).join("");
+  h += "<h2>Quality</h2>" + TIERS.map(([k, l]) => opt("tier", k, l, t.get(k) || 0)).join("");
+  return h;
+}
+
+function renderFilters() {
+  const html = filtersHTML();
+  $("#rail").innerHTML = html;
+  if ($("#sheet").open) $("#sheetBody").innerHTML = html;
+  const fc = countBy("fam", s => s.fam.id);
+  $("#families").innerHTML = FAMILIES.map(f => '<button type="button" class="fam" style="--band:' + f.band + '" data-fam="' + f.id + '" aria-pressed="' +
+    state.fam.has(f.id) + '">' + esc(f.name) + "<small>" + (fc.get(f.id) || 0) + "</small></button>").join("");
+}
+
+function renderWorn() {
+  const bands = [];
+  state.fam.forEach(id => { const f = FAMILIES.find(x => x.id === id); bands.push([f.band, f.name, "fam", id]); });
+  state.genre.forEach(g => bands.push([(GENRE_FAMILY[g] || FAMILIES[6]).band, g, "genre", g]));
+  state.crew.forEach(c => bands.push([CREWS.find(x => x.name === c).band, c, "crew", c]));
+  state.version.forEach(v => bands.push(["#fff", v, "version", v]));
+  state.tier.forEach(t => bands.push(["#fff", TIERS.find(x => x[0] === t)[1], "tier", t]));
+  const wrap = $("#worn");
+  const have = new Map([...wrap.children].filter(n => n.dataset.key).map(n => [n.dataset.key, n]));
+  const keep = new Set();
+  let html = "";
+  bands.forEach(([band, label, group, value]) => {
+    const key = group + ":" + value; keep.add(key);
+    html += '<button type="button" class="wb" style="--band:' + band + '" data-key="' + esc(key) + '" data-group="' + group + '" data-value="' + esc(value) +
+      '" aria-label="Remove filter ' + esc(label) + '">' + esc(label) + '<span class="x"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></span></button>';
+  });
+  if (bands.length > 1) html += '<button type="button" class="linkbtn" data-act="clearFilters">Take all off</button>';
+  wrap.innerHTML = html;
+  // only bands that were just put on play the snap
+  [...wrap.querySelectorAll(".wb")].forEach(n => { if (have.has(n.dataset.key)) n.style.animation = "none"; });
+  const nf = state.fam.size + state.genre.size + state.crew.size + state.version.size + state.tier.size;
+  $("#openFilters span").textContent = nf ? "Filters (" + nf + ")" : "Filters";
+}
+
+function writeHash() {
+  const p = new URLSearchParams();
+  if (state.q) p.set("q", state.q);
+  ["fam", "genre", "crew", "version", "tier"].forEach(k => { if (state[k].size) p.set(k, [...state[k]].join("|")); });
+  if (state.view !== "all") p.set("view", state.view);
+  if (state.sort !== "artist:asc") p.set("sort", state.sort);
+  const h = p.toString();
+  history.replaceState(null, "", h ? "#" + h : location.pathname + location.search);
+}
+function readHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  state.q = p.get("q") || "";
+  ["fam", "genre", "crew", "version", "tier"].forEach(k => state[k] = new Set((p.get(k) || "").split("|").filter(Boolean)));
+  if (["all", "genre", "crew"].includes(p.get("view"))) state.view = p.get("view");
+  if (p.get("sort") && [...$("#sort").options].some(o => o.value === p.get("sort"))) state.sort = p.get("sort");
+}
+
+function update(opts = {}) {
+  state.qWords = fold(state.q).split(/\s+/).filter(Boolean);
+  $("#searchbox").classList.toggle("has-q", !!state.q);
+  renderFilters(); renderWorn(); renderList();
+  if (!opts.noHash) writeHash();
+}
+function syncControls() {
+  $("#q").value = state.q;
+  $("#sort").value = state.sort;
+  document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.view === state.view)));
+}
+
+let t;
+$("#q").addEventListener("input", e => { clearTimeout(t); t = setTimeout(() => { state.q = e.target.value.trim(); update(); }, 90); });
+$("#clear").addEventListener("click", () => { state.q = ""; $("#q").value = ""; update(); $("#q").focus(); });
+$("#sort").addEventListener("change", e => { state.sort = e.target.value; update(); });
+document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => { state.view = b.dataset.view; syncControls(); update(); }));
+document.addEventListener("change", e => {
+  const el = e.target;
+  if (el.dataset && el.dataset.group) { const s = state[el.dataset.group]; el.checked ? s.add(el.value) : s.delete(el.value); update(); }
+});
+document.addEventListener("click", e => {
+  const fam = e.target.closest("[data-fam]");
+  if (fam) { const id = fam.dataset.fam; state.fam.has(id) ? state.fam.delete(id) : state.fam.add(id); update(); return; }
+  const wb = e.target.closest(".wb");
+  if (wb) { state[wb.dataset.group].delete(wb.dataset.value); update(); return; }
+  const th = e.target.closest("[data-sort]");
+  if (th) {
+    const k = th.dataset.sort, [key, dir] = state.sort.split(":");
+    const def = ["year", "seconds", "quality"].includes(k) ? "desc" : "asc";
+    state.sort = k + ":" + (k === key ? (dir === "asc" ? "desc" : "asc") : def);
+    if (![...$("#sort").options].some(o => o.value === state.sort)) {
+      const o = document.createElement("option"); o.value = state.sort; o.dataset.extra = "1";
+      o.textContent = th.textContent.trim() + (state.sort.endsWith("asc") ? " A to Z" : " Z to A"); $("#sort").append(o);
+    }
+    $("#sort").value = state.sort; update(); return;
+  }
+  const act = e.target.closest("[data-act]");
+  if (act && act.dataset.act === "reset") { state.q = ""; ["fam", "genre", "crew", "version", "tier"].forEach(k => state[k].clear()); syncControls(); update(); $("#q").focus(); }
+  if (act && act.dataset.act === "clearFilters") { ["fam", "genre", "crew", "version", "tier"].forEach(k => state[k].clear()); update(); }
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement !== $("#q") && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $("#q").focus(); }
+  if (e.key === "Escape" && document.activeElement === $("#q") && state.q) { state.q = ""; $("#q").value = ""; update(); }
+});
+$("#openFilters").addEventListener("click", () => { $("#sheetBody").innerHTML = filtersHTML(); $("#sheet").showModal(); });
+$("#closeSheet").addEventListener("click", () => $("#sheet").close());
+$("#doneSheet").addEventListener("click", () => $("#sheet").close());
+
+const updated = new Date(DATA.updated * 1000);
+$("#meta").textContent = songs.length + " songs on Benson's laptop, updated " + dateFmt.format(updated);
+$("#foot").textContent = "Song files live on Benson's laptop. This page lists them and plays nothing.";
+readHash(); syncControls(); update({ noHash: true });
+if (matchMedia("(min-width: 901px)").matches) $("#q").focus({ preventScroll: true });
+</script>
+</body>
+</html>

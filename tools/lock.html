@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" class="staticrypt-html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>/*[|template_title|]*/0</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FF5B1F">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta http-equiv="cache-control" content="no-cache">
+<meta http-equiv="expires" content="0">
+<style>
+@font-face{font-family:"Archivo";font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url("assets/fonts/archivo-latin.woff2") format("woff2")}
+:root{--ground:#F5F6F2;--ink:#1D1A33;--ink-2:#4E4B63;--shell:#FF5B1F;--bass:#B6F03C;--bad:#A3240B;
+  --font:"Archivo",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--shell);color:var(--ink);font:16px/1.45 var(--font);
+  padding:max(24px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));
+  display:flex;align-items:center;justify-content:center;min-height:100vh;min-height:100dvh}
+::selection{background:var(--bass);color:var(--ink)}
+.hidden{display:none!important}
+.card{width:100%;max-width:400px;background:var(--ground);border:2px solid var(--ink);border-radius:8px;padding:0 24px 24px;overflow:hidden}
+.band{margin:0 -24px 22px;padding:14px 24px 14px 30px;background:var(--bass);border-bottom:2px solid var(--ink);position:relative}
+.band::before{content:"";position:absolute;left:-8px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--shell);border:2px solid var(--ink)}
+.band span{font-weight:900;font-stretch:70%;font-size:26px;line-height:1}
+h1{font-weight:900;font-stretch:75%;font-size:24px;line-height:1.1;margin:0 0 6px}
+p{margin:0 0 18px;color:var(--ink-2);font-size:15px}
+label.pw{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.field{display:flex;border:2px solid var(--ink);border-radius:6px;background:#fff;overflow:hidden}
+.field:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+.field input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:17px/1.2 var(--font);padding:13px 12px;outline:0;caret-color:var(--shell)}
+.field button{border:0;border-left:2px solid var(--ink);background:transparent;color:var(--ink);font:700 13px/1 var(--font);padding:0 14px;cursor:pointer}
+.field button:hover{background:#ECEEE8}
+.field button:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+.err{color:var(--bad);font-size:14px;font-weight:700;margin:8px 0 0;min-height:1.2em}
+.remember{display:flex;align-items:center;gap:10px;margin:10px 0 18px;font-size:15px;cursor:pointer}
+.remember input{width:20px;height:20px;accent-color:var(--ink);margin:0}
+.go{width:100%;border:2px solid var(--ink);border-radius:6px;background:var(--ink);color:#fff;font:800 16px/1 var(--font);padding:15px;cursor:pointer}
+.go:hover{background:#2E2A4D}
+.go:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.go[disabled]{opacity:.7;cursor:progress}
+.spin{width:28px;height:28px;border:3px solid rgba(29,26,51,.25);border-top-color:var(--ink);border-radius:50%;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.spin{animation-duration:3s}}
+</style>
+</head>
+<body class="staticrypt-body">
+<div id="staticrypt_loading"><div class="spin" role="status" aria-label="Opening the song list"></div></div>
+<main id="staticrypt_content" class="card hidden">
+  <div class="band" aria-hidden="true"><span>bensongs</span></div>
+  <h1>/*[|template_title|]*/0</h1>
+  <p>/*[|template_instructions|]*/0</p>
+  <form id="staticrypt-form" action="#" method="post" novalidate>
+    <label class="pw" for="staticrypt-password">Password</label>
+    <div class="field">
+      <input id="staticrypt-password" type="password" name="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="/*[|template_placeholder|]*/0">
+      <button type="button" id="pw-toggle" aria-pressed="false" aria-controls="staticrypt-password">Show</button>
+    </div>
+    <div class="err" id="pw-err" aria-live="polite"></div>
+    <label id="staticrypt-remember-label" class="remember hidden"><input id="staticrypt-remember" type="checkbox" name="remember" checked>/*[|template_remember|]*/0</label>
+    <button type="submit" class="go" id="go">/*[|template_button|]*/0</button>
+  </form>
+</main>
+<script>
+const staticryptInitiator = /*[|js_staticrypt|]*/ 0;
+const templateError = "/*[|template_error|]*/0",
+  templateToggleAltShow = "/*[|template_toggle_show|]*/0",
+  templateToggleAltHide = "/*[|template_toggle_hide|]*/0",
+  isRememberEnabled = /*[|is_remember_enabled|]*/ 0,
+  staticryptConfig = /*[|staticrypt_config|]*/ 0;
+const templateConfig = {rememberExpirationKey:"staticrypt_expiration",rememberPassphraseKey:"staticrypt_passphrase",replaceHtmlCallback:null,clearLocalStorageCallback:null};
+const staticrypt = staticryptInitiator.init(staticryptConfig, templateConfig);
+window.onload = async function () {
+  const { isSuccessful } = await staticrypt.handleDecryptOnLoad();
+  if (!isSuccessful) {
+    document.getElementById("staticrypt_loading").classList.add("hidden");
+    document.getElementById("staticrypt_content").classList.remove("hidden");
+    if (isRememberEnabled) document.getElementById("staticrypt-remember-label").classList.remove("hidden");
+    document.getElementById("staticrypt-password").focus();
+  }
+};
+const pw = document.getElementById("staticrypt-password"), tg = document.getElementById("pw-toggle"), err = document.getElementById("pw-err"), go = document.getElementById("go");
+tg.addEventListener("click", function () {
+  const show = pw.type === "password";
+  pw.type = show ? "text" : "password";
+  tg.textContent = show ? "Hide" : "Show";
+  tg.setAttribute("aria-pressed", String(show));
+  tg.setAttribute("aria-label", show ? templateToggleAltHide : templateToggleAltShow);
+  pw.focus();
+});
+pw.addEventListener("input", function () { err.textContent = ""; });
+document.getElementById("staticrypt-form").addEventListener("submit", async function (e) {
+  e.preventDefault();
+  if (!pw.value) { err.textContent = "Type the password first."; pw.focus(); return; }
+  go.disabled = true; go.textContent = "Opening…";
+  const { isSuccessful } = await staticrypt.handleDecryptionOfPage(pw.value, document.getElementById("staticrypt-remember").checked);
+  if (!isSuccessful) {
+    go.disabled = false; go.textContent = "/*[|template_button|]*/0";
+    err.textContent = templateError; pw.select();
+  }
+});
+</script>
+</body>
+</html>
